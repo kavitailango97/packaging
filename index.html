@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroPack MY — Food Packaging & Sustainability Portfolio (FIPDES)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #0ea5e9;
+      --sky-mid: #38bdf8;
+      --aqua: #06b6d4;
+      --mint: #34d399;
+      --leaf: #22c55e;
+      --lime: #84cc16;
+      --deep-navy: #0c3547;
+      --text-main: #0f2937;
+      --text-muted: #3b5f73;
+      --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(235, 249, 255, 0.68) 100%);
+      --glass-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 252, 255, 0.80) 100%);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --aero-shadow: 0 12px 32px rgba(6, 78, 117, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', 'Segoe UI', 'Trebuchet MS', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(167, 243, 208, 0.75) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(186, 230, 253, 0.85) 0%, transparent 42%),
+        radial-gradient(circle at 75% 85%, rgba(134, 239, 172, 0.55) 0%, transparent 45%),
+        linear-gradient(160deg, #67d7f7 0%, #99e9f2 32%, #d4f7e8 68%, #a7f3d0 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    /* Animated Frutiger Aero Bubbles Layer */
+    .aero-bg-bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.35) 35%,
+        rgba(56, 189, 248, 0.16) 72%,
+        rgba(255, 255, 255, 0.65) 100%);
+      box-shadow:
+        inset -6px -8px 14px rgba(14, 165, 233, 0.18),
+        inset 4px 5px 10px rgba(255, 255, 255, 0.9),
+        0 4px 16px rgba(14, 116, 144, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      animation: floatUp linear infinite;
+    }
+
+    .bubble:nth-child(1) { width: 70px; height: 70px; left: 6%; animation-duration: 19s; animation-delay: 0s; }
+    .bubble:nth-child(2) { width: 42px; height: 42px; left: 18%; animation-duration: 15s; animation-delay: 3s; }
+    .bubble:nth-child(3) { width: 96px; height: 96px; left: 36%; animation-duration: 24s; animation-delay: 1s; }
+    .bubble:nth-child(4) { width: 54px; height: 54px; left: 58%; animation-duration: 17s; animation-delay: 5s; }
+    .bubble:nth-child(5) { width: 115px; height: 115px; left: 78%; animation-duration: 26s; animation-delay: 2s; }
+    .bubble:nth-child(6) { width: 38px; height: 38px; left: 91%; animation-duration: 14s; animation-delay: 4s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(0.95); opacity: 0; }
+      12% { opacity: 0.78; }
+      50% { transform: translateY(-55vh) translateX(18px) scale(1.03); }
+      88% { opacity: 0.7; }
+      100% { transform: translateY(-115vh) translateX(-14px) scale(1); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bubble { animation: none; display: none; }
+    }
+
+    /* Layout Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Aero Glass Utility */
+    .aero-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--aero-shadow);
+    }
+
+    /* Glossy Header & Navigation */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 22px;
+      margin-bottom: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(219,246,255,0.72) 52%, rgba(196,241,254,0.78) 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-orb {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 55%, #0ea5e9 100%);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35), inset 0 4px 8px rgba(255, 255, 255, 0.8);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-orb::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 12%;
+      width: 76%;
+      height: 42%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.1));
+      pointer-events: none;
+    }
+
+    .brand-title h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--deep-navy);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-title span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    /* Glossy Nav Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gloss-btn {
+      position: relative;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--deep-navy);
+      background: linear-gradient(180deg, #ffffff 0%, #e0f4ff 50%, #c7ebff 52%, #e6f9ff 100%);
+      box-shadow: 0 4px 12px rgba(6, 95, 138, 0.14), inset 0 1px 0 #ffffff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .gloss-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(2, 132, 199, 0.24), inset 0 1px 0 #ffffff;
+    }
+
+    .gloss-btn.active {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 56, 82, 0.45);
+      border-color: rgba(255, 255, 255, 0.9);
+      background: linear-gradient(180deg, #67e8f9 0%, #0ea5e9 49%, #0284c7 52%, #22c55e 100%);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    .gloss-btn.green {
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(10, 68, 25, 0.4);
+      background: linear-gradient(180deg, #bef264 0%, #4ade80 48%, #16a34a 52%, #22c55e 100%);
+      box-shadow: 0 5px 15px rgba(22, 163, 74, 0.3), inset 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    /* Tab Sections */
+    .tab-view {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 20px;
+      padding: 26px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 860px) {
+      .hero-banner { grid-template-columns: 1fr; }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(209, 250, 229, 0.85));
+      border: 1px solid rgba(255,255,255,0.95);
+      color: #047857;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
+    }
+
+    .hero-banner h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+      font-weight: 800;
+      color: var(--deep-navy);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Malaysia Stats Snapshot Box */
+    .my-stats-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(224,247,250,0.75) 100%);
+      border: 1.5px solid rgba(255,255,255,0.95);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: inset 0 1px 0 #fff, 0 8px 20px rgba(8, 108, 145, 0.12);
+    }
+
+    .my-stats-card h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(186, 230, 253, 0.95);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0284c7;
+      line-height: 1.1;
+    }
+
+    .stat-val.green { color: #16a34a; }
+    .stat-val.amber { color: #d97706; }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 14px;
+    }
+
+    .section-head h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--deep-navy);
+    }
+
+    .section-head p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Material Cards Grid */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mat-card {
+      position: relative;
+      text-align: left;
+      padding: 16px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(224,245,255,0.68) 100%);
+      box-shadow: 0 8px 20px rgba(7, 89, 133, 0.12), inset 0 1px 0 #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .mat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.22), inset 0 1px 0 #ffffff;
+    }
+
+    .mat-card.selected {
+      background: linear-gradient(180deg, #e0f7ff 0%, #bae6fd 52%, #bbf7d0 100%);
+      border-color: #ffffff;
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.3), inset 0 2px 4px rgba(255,255,255,0.95);
+      transform: translateY(-3px);
+    }
+
+    .mat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #d8f3ff 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(14, 116, 144, 0.15);
+    }
+
+    .mat-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--deep-navy);
+      margin-bottom: 4px;
+    }
+
+    .mat-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #0369a1;
+      border: 1px solid rgba(125, 211, 252, 0.7);
+    }
+
+    /* Deep Dive Material Inspector */
+    .inspector-panel {
+      padding: 24px;
+      margin-bottom: 24px;
+      background: var(--glass-strong);
+    }
+
+    .inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(186, 230, 253, 0.85);
+      margin-bottom: 18px;
+    }
+
+    .inspector-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .resin-badge {
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255,255,255,0.7);
+    }
+
+    .score-meters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .meter {
+      min-width: 140px;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .aero-bar {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(186, 230, 253, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0, 60, 90, 0.15);
+    }
+
+    .aero-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #86efac 0%, #22c55e 55%, #16a34a 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .aero-bar-fill.blue {
+      background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 55%, #0284c7 100%);
+    }
+
+    .inspector-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .inspector-cols { grid-template-columns: 1fr; }
+    }
+
+    .info-brick {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(12, 74, 110, 0.06);
+    }
+
+    .info-brick h5 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-brick p, .info-brick li {
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .info-brick ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 5px;
+    }
+
+    /* Interactive Malaysian Tapau & Pantry Audit */
+    .audit-panel {
+      padding: 22px;
+    }
+
+    .pantry-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .pantry-chip {
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, #ffffff 0%, #e0f7fa 100%);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(8, 108, 145, 0.1);
+      transition: all 0.18s ease;
+    }
+
+    .pantry-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .pantry-chip.active {
+      background: linear-gradient(180deg, #a7f3d0 0%, #34d399 100%);
+      color: #064e3b;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+
+    .audit-result {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .audit-result { grid-template-columns: 1fr; }
+    }
+
+    .verdict-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .verdict-good { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .verdict-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .verdict-hard { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Chatbot Interface */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .chat-layout { grid-template-columns: 1fr; }
+    }
+
+    .chat-sidebar {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bot-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #a5f3fc 0%, #0ea5e9 55%, #22c55e 100%);
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35), inset 0 2px 4px rgba(255,255,255,0.85);
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+    }
+
+    .prompt-suggestions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prompt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--deep-navy);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .prompt-btn:hover {
+      background: #ffffff;
+      transform: translateX(3px);
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.15);
+    }
+
+    .chat-window {
+      display: flex;
+      flex-direction: column;
+      height: 560px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 14px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(209,244,255,0.75));
+      border-bottom: 1px solid rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #15803d;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(244, 252, 255, 0.45);
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 12px 15px;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      box-shadow: 0 4px 12px rgba(8, 86, 128, 0.08);
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: linear-gradient(180deg, #ffffff 0%, #eaf8ff 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-bottom-left-radius: 5px;
+      color: var(--text-main);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-bottom-right-radius: 5px;
+      color: #ffffff;
+      text-shadow: 0 1px 1px rgba(0, 48, 73, 0.25);
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 10px;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(224,246,255,0.9));
+      border-top: 1px solid rgba(255,255,255,0.95);
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid rgba(125, 211, 252, 0.85);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      outline: none;
+      box-shadow: inset 0 2px 5px rgba(14, 116, 144, 0.08);
+    }
+
+    .chat-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Planned Articles Tab */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .article-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(6, 78, 117, 0.22), inset 0 1px 0 #fff;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .status-drafting { background: #dbeafe; color: #1e40af; }
+    .status-research { background: #dcfce7; color: #166534; }
+    .status-outline { background: #fef3c7; color: #92400e; }
+
+    .article-card h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--deep-navy);
+      line-height: 1.3;
+    }
+
+    .article-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .article-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(186, 230, 253, 0.9);
+      color: #0369a1;
+    }
+
+    /* Modal for Article Outlines */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 53, 71, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 640px;
+      width: 100%;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(232,248,255,0.94) 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .aero-footer {
+      margin-top: 28px;
+      padding: 16px 22px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Frutiger Aero Bubbles -->
+  <div class="aero-bg-bubbles" aria-hidden="true">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Glass Navigation -->
+    <header class="aero-panel top-bar">
+      <div class="brand">
+        <div class="brand-orb" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>AeroPack Malaysia</h1>
+          <span>FIPDES Applicant Learning Hub • Packaging &amp; Food Sustainability</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary sections">
+        <button class="gloss-btn active" data-tab="home">
+          <span>🫧</span> Packaging Lab
+        </button>
+        <button class="gloss-btn" data-tab="chat">
+          <span>💬</span> Eco-Chatbot
+        </button>
+        <button class="gloss-btn" data-tab="articles">
+          <span>📝</span> Planned Articles
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: HOME — INTERACTIVE PACKAGING FACTS (MALAYSIA) -->
+    <main id="tab-home" class="tab-view active">
+      <section class="aero-panel hero-banner">
+        <div>
+          <div class="hero-pill">🌿 Road to FIPDES • Food Innovation, Packaging Design &amp; Logistics</div>
+          <h2>Rethinking Food Packaging for Malaysia’s Tropical Circular Economy</h2>
+          <p>
+            Welcome to my interactive learning dossier prepared for the <strong>Erasmus Mundus FIPDES</strong> application.
+            Explore how glass, paper cartons, metals, and plastics perform across shelf-life protection, halal food-contact safety,
+            and post-consumer recovery in Malaysia.
+          </p>
+          <div class="hero-actions">
+            <button class="gloss-btn green" onclick="switchTab('chat')">Ask AeroPack Chatbot</button>
+            <button class="gloss-btn" onclick="switchTab('articles')">Read My Article Roadmap →</button>
+          </div>
+        </div>
+
+        <aside class="my-stats-card">
+          <h3>
+            <span>🇲🇾 Malaysia Packaging Snapshot</span>
+            <span style="font-size:0.72rem; color:#0284c7;">SWCorp &amp; MPSR</span>
+          </h3>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-val green">37.9%</div>
+              <div class="stat-lbl">National recycling rate (2024, SWCorp)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val amber">~40%</div>
+              <div class="stat-lbl">Landfill trash with recycling potential</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">20.55%</div>
+              <div class="stat-lbl">Plastics share in Malaysian landfill waste</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">2030</div>
+              <div class="stat-lbl">76% CFR target (MY Plastics Roadmap)</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Material Explorer -->
+      <div class="section-head">
+        <div>
+          <h3>1. Interactive Material Explorer</h3>
+          <p>Select any packaging material to inspect food-science barriers, Malaysian waste infrastructure, and eco-design notes.</p>
+        </div>
+      </div>
+
+      <div class="materials-grid" id="materialsGrid"></div>
+
+      <!-- Deep Dive Panel -->
+      <section class="aero-panel inspector-panel" id="inspectorPanel" aria-live="polite"></section>
+
+      <!-- Tapau & Pantry Audit -->
+      <section class="aero-panel audit-panel">
+        <div class="section-head" style="margin-top:0;">
+          <div>
+            <h3>2. Malaysian "Tapau &amp; Pantry" Packaging Audit</h3>
+            <p>Click an everyday Malaysian food item to see why it is packaged that way—and what actually happens after disposal.</p>
+          </div>
+        </div>
+
+        <div class="pantry-chips" id="pantryChips"></div>
+        <div class="audit-result" id="auditResult"></div>
+      </section>
+    </main>
+
+    <!-- TAB 2: SIMPLE ECO-CHATBOT -->
+    <section id="tab-chat" class="tab-view">
+      <div class="chat-layout">
+        <aside class="aero-panel chat-sidebar">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="bot-avatar" aria-hidden="true">🫧</div>
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800; color:var(--deep-navy);">AeroBot MY</h3>
+              <p style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Food, Packaging &amp; Sustainability Guide</p>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted);">
+            Ask me about resin codes (PET, HDPE, PP, LDPE), glass vs. cartons, Malaysia's EPR &amp; MAREA, food waste vs. packaging, or how this connects to FIPDES!
+          </p>
+          <div style="font-size:0.78rem; font-weight:800; color:#0369a1; text-transform:uppercase; letter-spacing:0.04em;">
+            Try asking:
+          </div>
+          <div class="prompt-suggestions">
+            <button class="prompt-btn" onclick="askPreset('Why is Halal rPET a big deal in Malaysia?')">Why is Halal rPET important in Malaysia?</button>
+            <button class="prompt-btn" onclick="askPreset('Compare glass bottles vs Tetra Pak cartons in Malaysia')">Glass vs. Tetra Pak cartons in Malaysia</button>
+            <button class="prompt-btn" onclick="askPreset('What is MAREA and Malaysia EPR?')">What is MAREA and EPR in Malaysia?</button>
+            <button class="prompt-btn" onclick="askPreset('Does less packaging always mean less food waste?')">Does less packaging reduce sustainability impact?</button>
+            <button class="prompt-btn" onclick="askPreset('How does this connect to FIPDES?')">How does this link to FIPDES?</button>
+          </div>
+        </aside>
+
+        <div class="aero-panel chat-window">
+          <div class="chat-header">
+            <div>
+              <strong style="color:var(--deep-navy);">AeroBot Sustainability Messenger</strong>
+              <div style="font-size:0.76rem; color:var(--text-muted);">Interactive Q&amp;A Knowledge Base</div>
+            </div>
+            <div class="status-dot">Online</div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">
+              Selamat datang! 🌿 I’m <strong>AeroBot</strong>. Ask me anything about <strong>packaging materials</strong> (PET, PP, flexibles, glass, cardboard, aluminum), <strong>food preservation</strong>, or <strong>Malaysia’s sustainability landscape</strong> (SWCorp, MAREA, CAREton, Halal rPET).
+            </div>
+          </div>
+
+          <form class="chat-input-bar" onsubmit="handleChatSubmit(event)">
+            <input
+              type="text"
+              id="chatInput"
+              class="chat-input"
+              placeholder="Ask about glass recycling, tapau plastics, food waste, FIPDES..."
+              autocomplete="off"
+            />
+            <button type="submit" class="gloss-btn active">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PLANNED ARTICLES -->
+    <section id="tab-articles" class="tab-view">
+      <div class="aero-panel" style="padding:22px; margin-bottom:18px;">
+        <div class="hero-pill">✍️ Editorial Pipeline • Upcoming Essays &amp; Case Studies</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.55rem; color:var(--deep-navy); margin-bottom:8px;">
+          Planned Articles on Food Packaging &amp; Sustainability in Malaysia
+        </h2>
+        <p style="font-size:0.94rem; color:var(--text-muted);">
+          These are the research articles I am currently outlining and drafting as I prepare for <strong>FIPDES</strong>.
+          Click <em>"Preview Outline"</em> on any card to read my thesis question, Malaysian case studies, and target structure.
+        </p>
+      </div>
+
+      <div class="filter-bar" id="articleFilters">
+        <button class="gloss-btn active" onclick="filterArticles('All', this)">All Topics</button>
+        <button class="gloss-btn" onclick="filterArticles('Plastics & EPR', this)">Plastics &amp; EPR</button>
+        <button class="gloss-btn" onclick="filterArticles('Materials & Science', this)">Materials &amp; Science</button>
+        <button class="gloss-btn" onclick="filterArticles('Food Culture & Waste', this)">Food Culture &amp; Waste</button>
+      </div>
+
+      <div class="articles-grid" id="articlesGrid"></div>
+    </section>
+
+    <footer class="aero-panel aero-footer">
+      Built by <strong>[Your Name]</strong> • FIPDES (Food Innovation &amp; Product Design) Applicant Portfolio •
+      Grounded in Malaysian Packaging &amp; Circular Economy Research (SWCorp, MPSR 2021–2030, MAREA, CAREton)
+    </footer>
+  </div>
+
+  <!-- Outline Modal -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="aero-panel modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="status-badge status-research" id="modalStatus">Status</span>
+          <h3 id="modalTitle" style="font-family:'Plus Jakarta Sans',sans-serif; margin-top:8px; color:var(--deep-navy);"></h3>
+        </div>
+        <button class="close-btn" onclick="closeModal()" aria-label="Close modal">✕</button>
+      </div>
+      <p id="modalThesis" style="font-size:0.92rem; color:#0369a1; font-weight:700; margin-bottom:14px;"></p>
+      <div class="info-brick" style="margin-bottom:14px;">
+        <h5>📑 Planned Article Structure</h5>
+        <ul id="modalOutline"></ul>
+      </div>
+      <p id="modalFipdes" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="gloss-btn" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DATA: MALAYSIAN PACKAGING MATERIALS
+    // =========================================================
+    const MATERIALS = [
+      {
+        id: 'pet',
+        name: 'PET & Halal rPET',
+        code: 'Resin #1',
+        tag: 'Beverage Bottles',
+        recyclability: 88,
+        barrierScore: 78,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3V2z"/><path d="M8 12h8"/></svg>`,
+        foodScience: [
+          'Strong clarity and CO₂ retention for carbonated drinks (100Plus, mineral water) and cooking oil bottles.',
+          'Solid-State Polycondensation (SSP) decontaminates post-consumer flakes and restores intrinsic viscosity (0.77–0.88) for safe food contact.',
+          'Watch out for acetaldehyde migration and UV degradation in Malaysia’s tropical heat if stored outdoors.'
+        ],
+        malaysiaContext: [
+          'Targeted as a flagship resin under the Malaysia Plastics Sustainability Roadmap (2021–2030) and MAREA.',
+          'Malaysia pioneered JAKIM/MUI-recognized Halal-certified 100% food-grade rPET (e.g., Coca-Cola Malaysia & local converters like Hiroyuki Industries and cPET Polymers).',
+          'Global PET collected-for-recycling (CFR) sits ~55–57%, whereas Malaysia historically averaged 28–45%—making clean collection the main bottleneck.'
+        ],
+        fipdesLens: 'Switch colored PET bottles (green/blue) to clear PET, pair with floatable polyolefin labels & wash-off adhesives so optical sorters capture bottle-to-bottle value.'
+      },
+      {
+        id: 'hdpe_pp',
+        name: 'HDPE & PP',
+        code: 'Resins #2 & #5',
+        tag: 'Tapau Tubs & Jugs',
+        recyclability: 74,
+        barrierScore: 82,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><rect x="5" y="6" width="14" height="14" rx="3"/><path d="M8 6V4h8v2"/><path d="M5 11h14"/></svg>`,
+        foodScience: [
+          'HDPE (#2) gives excellent moisture barrier for milk jugs, soy sauce gallons, and dry biscuit tubs.',
+          'PP (#5) withstands higher temperatures (~100–120°C), making it the backbone of Malaysian microwaveable tapau containers and yogurt cups.',
+          'Low density (<1.0 g/cm³) allows easy float-sink separation from denser PET during washing.'
+        ],
+        malaysiaContext: [
+          'Widely recycled industrially in Malaysia into crates, pipes, and furniture, though food-grade closed-loop rPP/rHDPE remains limited.',
+          'In Malaysian households, sambal/curry oil residue on takeaway PP tubs causes major contamination, downgrading recyclate value.',
+          'HDPE recyclate pricing fluctuates sharply with virgin petrochemical prices.'
+        ],
+        fipdesLens: 'Design mono-material PP tubs with peelable tamper seals instead of foil-lined lids, and advocate Deposit/Return or Rinse-First consumer cues for hawker & delivery apps.'
+      },
+      {
+        id: 'flexibles',
+        name: 'LDPE & Flexibles',
+        code: 'Resin #4 / #7',
+        tag: 'Sachets & Bungkus',
+        recyclability: 18,
+        barrierScore: 92,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M6 3h12l-1 18H7L6 3z"/><path d="M9 8h6"/><path d="M9 13h6"/></svg>`,
+        foodScience: [
+          'Multi-layer flexibles (PET/Al/PE or BOPP/CPP) deliver ultra-high oxygen & humidity barriers crucial at ~80% Malaysian relative humidity for 3-in-1 coffee, Milo packs, and keropok.',
+          'Ultra-lightweight transport footprint compared to rigid jars—meaning lower Scope 3 shipping emissions per kg of food.'
+        ],
+        malaysiaContext: [
+          'MAREA notes flexibles are the 2nd highest consumer packaging stream in Malaysia yet have the lowest recycling rate.',
+          'E-commerce growth (Shopee/Lazada bubble wrap & courier flyers) plus iconic "ikat tepi" LDPE bags dominate municipal litter.',
+          'Because fused multi-polymer layers cannot be mechanically separated, most end up in landfills or co-processed in cement kilns.'
+        ],
+        fipdesLens: 'Replace multi-material laminates (PET+PE+Al) with mono-PE or mono-PP high-barrier films (e.g., SiOx/AlOx coatings) so flexible pouches can enter film-recycling streams.'
+      },
+      {
+        id: 'glass',
+        name: 'Glass Cullet',
+        code: 'GL 70–72',
+        tag: 'Sauces & Kaya Jars',
+        recyclability: 95,
+        barrierScore: 100,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2"><path d="M8 2h8v3l2 4v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9l2-4V2z"/></svg>`,
+        foodScience: [
+          '100% impermeable to oxygen, moisture, and aromas; chemically inert—zero migration even for acidic chili sauces, vinegar, and high-sugar kaya.',
+          'Infinitely recyclable without loss of structural purity, provided cullet is separated by color (flint/clear, amber, green).'
+        ],
+        malaysiaContext: [
+          'Despite high theoretical recyclability, SWCorp 2024 figures show only ~10,177 tonnes of glass collected for recycling, while glass still makes up ~2.96% of landfill waste.',
+          'High weight increases transport fuel burn across Peninsular & East Malaysia; low scrap value per kg discourages informal collectors compared to aluminum.',
+          'Traditional kopitiam/kopi bottle reuse models show strong potential for standardized refill loops.'
+        ],
+        fipdesLens: 'Evaluate Life Cycle Assessment (LCA) trade-offs honestly: lightweighting glass jars or deploying localized B2B/horeca refill loops beats one-way long-haul glass.'
+      },
+      {
+        id: 'carton',
+        name: 'Cardboard & Cartons',
+        code: 'PAP 20 / C/PAP 84',
+        tag: 'Corrugated & UHT',
+        recyclability: 80,
+        barrierScore: 76,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M3 7l9-4 9 4v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4"/><path d="M12 11v10"/></svg>`,
+        foodScience: [
+          'Corrugated board (PAP 20) cushions fresh produce and e-commerce parcels, but loses compressive strength rapidly in humid storage.',
+          'Aseptic beverage cartons (e.g., Tetra Pak: ~75% paperboard, ~20% PE, ~5% aluminum) keep UHT milk & coconut milk shelf-stable without refrigeration—vital in tropical supply chains.'
+        ],
+        malaysiaContext: [
+          'Paper accounted for ~1.49M tonnes recycled in Malaysia (2024), yet greasy pizza/nasi boxes are rejected by mills.',
+          'Tetra Pak & MILO’s CAREton Project runs 600+ drop-off points in Malaysia, sending cartons to S.H.A. Paper Mill in Shah Alam to hydro-pulp paper fibres and turn PolyAl into community roofing/housing panels.',
+          'Consumers are taught to "Flip-Flap-Flat" cartons with straws/caps pushed back in.'
+        ],
+        fipdesLens: 'In hot climates, aseptic cartons often outperform refrigerated glass/plastic on total carbon footprint by eliminating cold-chain energy—if PolyAl recovery scales.'
+      },
+      {
+        id: 'metal',
+        name: 'Aluminum & Tinplate',
+        code: 'ALU 41 / FE 40',
+        tag: 'Cans & Milo Tins',
+        recyclability: 96,
+        barrierScore: 100,
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5"/></svg>`,
+        foodScience: [
+          'Total light, oxygen, and microbial barrier; tinplate cans allow high-temperature retorting for Malaysian curries, sardines, and condensed milk.',
+          'Requires BPA-free internal epoxy/acrylic food-contact linings to prevent metallic corrosion from acidic foods.'
+        ],
+        malaysiaContext: [
+          'Strongest economic pull in Malaysia: ~1.77 million tonnes of metal recycled in 2024 (SWCorp), driven by high scrap value via informal collectors and besi buruk yards.',
+          'Recycling aluminum saves ~95% of the energy needed to smelt virgin bauxite.'
+        ],
+        fipdesLens: 'Pair retort tinplate/aluminum formats with standardized easy-open ends and clear consumer sorting cues, recognizing metal’s unmatched circular capture rate in Malaysia.'
+      }
+    ];
+
+    // =========================================================
+    // 2. DATA: TAPAU & PANTRY AUDIT ITEMS
+    // =========================================================
+    const PANTRY_ITEMS = [
+      {
+        id: 'bungkus',
+        label: '🥤 Teh Tarik Bungkus (Ikat Tepi)',
+        material: 'LDPE (#4) Film Bag + Raffia String + PP Straw',
+        verdictClass: 'verdict-hard',
+        verdictText: 'Hard to Recycle • High Litter Risk',
+        science: 'Cheap, heat-tolerant enough for warm tea, virtually zero transport volume before use—which is why warungs love it.',
+        malaysiaReality: 'Too contaminated with condensed milk and too thin/low-value for Malaysian recyclers. Frequently escapes into drains and rivers.',
+        betterMove: 'Bring an insulated tumbler (many Malaysian cafes now give RM1–RM2 BYO discounts) or use standardized returnable cups on campus.'
+      },
+      {
+        id: 'milo_uht',
+        label: '🥛 MILO UHT Beverage Carton',
+        material: 'Composite UBC (75% Paperboard / 20% PE / 5% Aluminum)',
+        verdictClass: 'verdict-good',
+        verdictText: 'Recyclable via CAREton & Selected Hubs',
+        science: 'Blocks light & oxygen for months without cold-chain refrigeration, preventing dairy spoilage in Malaysia’s 32°C ambient climate.',
+        malaysiaReality: 'Do NOT put in oily trash—push straw inside, Flip-Flap-Flat, and drop at CAREton bins (schools, Lotus’s, AEON) bound for Shah Alam hydro-pulping.',
+        betterMove: 'Rinse lightly if possible before flattening to avoid mold in humid Malaysian collection bins.'
+      },
+      {
+        id: 'sambal_jar',
+        label: '🌶️ Sambal Nyet / Kaya Glass Jar',
+        material: 'Flint Glass (GL 70) + Steel Twist-Off Cap',
+        verdictClass: 'verdict-warn',
+        verdictText: 'Infinitely Recyclable — Yet Under-Collected',
+        science: 'Inert glass protects capsaicin heat, vibrant chili color, and oil stability without flavor scalping or plasticizer migration.',
+        malaysiaReality: 'Glass represents ~2.96% of Malaysian landfill waste because heavy jars earn little scrap money. Most curb bins do not separate by color.',
+        betterMove: 'Best upcycled at home for dry spices/ferments, or dropped clean (lid separated) at dedicated glass recycling banks (e.g., IPC Recycling Centre, Tzu Chi).'
+      },
+      {
+        id: 'tapau_pp',
+        label: '🍛 Nasi Lemak / Delivery PP Tub',
+        material: 'Thermoformed / Injection-Molded PP (#5)',
+        verdictClass: 'verdict-warn',
+        verdictText: 'Recyclable Only If Oil-Free',
+        science: 'PP resists 100°C hot curry/sambal without warping and acts as a strong grease & moisture barrier.',
+        malaysiaReality: 'Delivery boom inflated residential plastic waste. Unwashed orange-stained PP tubs contaminate recycling bales and get rejected.',
+        betterMove: 'Wipe oil with used tissue, wash briefly with dish soap, dry, and stack with #5 recyclables—or opt out of plastic cutlery on Grab/Foodpanda.'
+      },
+      {
+        id: 'keropok',
+        label: '🥨 Keropok / 3-in-1 Coffee Sachet',
+        material: 'Metallized Multi-Layer Flexible (PET / Al / PE)',
+        verdictClass: 'verdict-hard',
+        verdictText: 'Non-Recyclable Mechanically in MY',
+        science: 'Crucial moisture barrier: without the metallized layer, Malaysian humidity turns crispy crackers soggy within days.',
+        malaysiaReality: 'Currently ends up in landfills or waste-to-energy/cement kilns. Highlighted by MAREA as Malaysia’s hardest packaging challenge.',
+        betterMove: 'Support brands transitioning to mono-PE recyclable pouches or buy larger family packs to cut packaging-to-product ratio.'
+      },
+      {
+        id: 'rpet_bottle',
+        label: '💧 100% rPET Mineral / Cola Bottle',
+        material: 'Halal Food-Grade Recycled PET (#1)',
+        verdictClass: 'verdict-good',
+        verdictText: 'High Circular Value in Malaysia',
+        science: 'Maintains CO₂ pressure & water purity while cutting virgin fossil feedstock demand by >50%.',
+        malaysiaReality: 'Malaysia now produces JAKIM/MUI-compliant food-grade rPET locally. Keep cap screwed on and bottle empty & dry before recycling!',
+        betterMove: 'Choose clear (uncolored) PET bottles over tinted ones—clear flakes fetch the highest bottle-to-bottle value.'
+      }
+    ];
+
+    // =========================================================
+    // 3. DATA: PLANNED ARTICLES
+    // =========================================================
+    const ARTICLES = [
+      {
+        id: 1,
+        title: 'Halal Circularity: How Malaysia Engineered Food-Grade rPET for Bottle-to-Bottle Packaging',
+        category: 'Plastics & EPR',
+        status: 'Drafting Outline',
+        statusClass: 'status-drafting',
+        readTime: '6 min read',
+        synopsis: 'Exploring the intersection of Solid-State Polycondensation (SSP), EFSA/FDA migration limits, and JAKIM Halal certification in Malaysia’s beverage sector.',
+        tags: ['Halal rPET', 'Food Contact', 'Malaysia MPSR'],
+        thesis: 'Core Thesis: Packaging circularity in Muslim-majority markets succeeds only when decontamination engineering aligns with Halal supply-chain traceability.',
+        outline: [
+          '1. The migration challenge: Why mechanical recycling alone isn’t food-safe.',
+          '2. Inside SSP decontamination & intrinsic viscosity restoration in Malaysian plants.',
+          '3. The Halal dimension: Avoiding cross-contamination during post-consumer sorting.',
+          '4. Policy link: Malaysia’s 15% recycled content & 76% CFR targets by 2030.'
+        ],
+        fipdesNote: 'Connects directly to FIPDES Year 1 (Food Science & Safety) & Year 2 Lund University (Packaging Logistics).'
+      },
+      {
+        id: 2,
+        title: 'The Tropical Humidity Trap: Why Multi-Layer Flexibles Dominate Malaysian Snacks (And How Mono-Materials Can Replace Them)',
+        category: 'Materials & Science',
+        status: 'Researching',
+        statusClass: 'status-research',
+        readTime: '7 min read',
+        synopsis: 'At ~80% relative humidity, crispy keropok and 3-in-1 sachets need extreme water-vapor barriers—driving Malaysia’s least-recycled waste stream.',
+        tags: ['Barrier Physics', 'Flexibles', 'MAREA'],
+        thesis: 'Core Thesis: Eliminating multi-layer sachets requires matching WVTR/OTR barrier performance using mono-PE or bio-coated papers, not naive bans.',
+        outline: [
+          '1. Calculating Water Vapor Transmission Rate (WVTR) in tropical retail shelves.',
+          '2. Why PET/Al/PE laminates break mechanical recycling.',
+          '3. MAREA data: Flexibles as #2 volume stream with lowest recovery.',
+          '4. Emerging alternatives: MDO-PE, SiOx barriers, and refillable dry-goods dispensers.'
+        ],
+        fipdesNote: 'Demonstrates quantitative food-packaging trade-off thinking valued in FIPDES.'
+      },
+      {
+        id: 3,
+        title: 'Beyond Plastics: Glass Cullet vs. Aseptic Cartons in Malaysia’s Beverage Supply Chain',
+        category: 'Materials & Science',
+        status: 'Outlining',
+        statusClass: 'status-outline',
+        readTime: '5 min read',
+        synopsis: 'Is glass really "greener" than a Tetra Pak carton in Malaysia? A comparative look at transport weight, cold-chain avoidance, and CAREton vs. landfill reality.',
+        tags: ['LCA Thinking', 'Glass Cullet', 'CAREton'],
+        thesis: 'Core Thesis: Without high local cullet recovery and short-haul refill loops, heavy glass can carry a higher carbon footprint than aseptic cartons.',
+        outline: [
+          '1. Debunking the "plastic bad, glass always good" heuristic.',
+          '2. SWCorp 2024 data: Why only ~10,177 tonnes of glass were recycled vs 1.49M tonnes paper.',
+          '3. Inside CAREton: Hydro-pulping & PolyAl upcycling in Shah Alam.',
+          '4. When glass wins: Kopitiam/Horeca returnable bottle ecosystems.'
+        ],
+        fipdesNote: 'Highlights Life Cycle Assessment (LCA) systems thinking for FIPDES Packaging Design.'
+      },
+      {
+        id: 4,
+        title: 'From Bungkus Culture to Mandatory EPR: Designing Packaging Behaviour for Malaysian Street Food & Delivery',
+        category: 'Food Culture & Waste',
+        status: 'Drafting Outline',
+        statusClass: 'status-drafting',
+        readTime: '6 min read',
+        synopsis: 'Why European-style kerbside sorting struggles in high-rise Malaysian condos and hawker culture—and how product design must meet local habits.',
+        tags: ['Tapau Culture', 'EPR 2026', 'Behavioural Design'],
+        thesis: 'Core Thesis: Sustainable packaging in Southeast Asia must design around sambal contamination, Act 672 gaps, and informal collectors.',
+        outline: [
+          '1. Anatomy of Malaysian tapau: Why food-grade PP gets rejected at MRFs.',
+          '2. Act 672 states vs. non-Act 672 states: The uneven municipal collection map.',
+          '3. Transitioning from MAREA voluntary EPR to mandatory national EPR.',
+          '4. Designing "wash-easy" containers & incentivized return hubs.'
+        ],
+        fipdesNote: 'Bridges cultural food anthropology (TU Dublin / AgroParisTech) with Packaging Logistics (Lund).'
+      },
+      {
+        id: 5,
+        title: 'Food Waste vs. Packaging Waste: Why Tropical Shelf-Life Extension Matters More Than Zero-Packaging Myths',
+        category: 'Food Culture & Waste',
+        status: 'Researching',
+        statusClass: 'status-research',
+        readTime: '5 min read',
+        synopsis: 'In Malaysia, organic food waste dwarfs plastic waste in landfills—meaning smart active packaging can lower total environmental footprint.',
+        tags: ['Food Waste', 'Active Packaging', 'Palm & Tropical Produce'],
+        thesis: 'Core Thesis: The primary job of food packaging is preventing spoilage; optimizing the food-to-package carbon ratio is true sustainability.',
+        outline: [
+          '1. Organic food waste methane vs. packaging embodied carbon.',
+          '2. Case study: Edible coatings & breathable MAP films for Malaysian tropical fruits.',
+          '3. Right-sizing portions for urban single-person households in KL/Penang.',
+          '4. Synthesis: The FIPDES holistic "raw material to consumer" framework.'
+        ],
+        fipdesNote: 'Ties all 4 FIPDES partner universities together into a unified food-system vision.'
+      }
+    ];
+
+    // =========================================================
+    // 4. RENDERING FUNCTIONS (HOME & ARTICLES)
+    // =========================================================
+    let selectedMatId = 'pet';
+
+    function renderMaterials() {
+      const grid = document.getElementById('materialsGrid');
+      grid.innerHTML = MATERIALS.map(m => `
+        <button class="mat-card ${m.id === selectedMatId ? 'selected' : ''}" onclick="selectMaterial('${m.id}')">
+          <div class="mat-icon">${m.icon}</div>
+          <h4>${m.name}</h4>
+          <span class="mat-tag">${m.code} • ${m.tag}</span>
+        </button>
+      `).join('');
+      renderInspector();
+    }
+
+    function selectMaterial(id) {
+      selectedMatId = id;
+      renderMaterials();
+    }
+
+    function renderInspector() {
+      const m = MATERIALS.find(item => item.id === selectedMatId);
+      const panel = document.getElementById('inspectorPanel');
+      panel.innerHTML = `
+        <div class="inspector-top">
+          <div class="inspector-title">
+            <div class="mat-icon" style="margin:0;">${m.icon}</div>
+            <div>
+              <h3 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.25rem; color:var(--deep-navy);">${m.name}</h3>
+              <span style="font-size:0.84rem; font-weight:700; color:#0369a1;">Common Uses: ${m.tag}</span>
+            </div>
+            <span class="resin-badge">${m.code}</span>
+          </div>
+
+          <div class="score-meters">
+            <div class="meter">
+              <div class="meter-label"><span>MY Recovery Potential</span><span>${m.recyclability}%</span></div>
+              <div class="aero-bar"><div class="aero-bar-fill" style="width:${m.recyclability}%"></div></div>
+            </div>
+            <div class="meter">
+              <div class="meter-label"><span>Food Barrier Strength</span><span>${m.barrierScore}%</span></div>
+              <div class="aero-bar"><div class="aero-bar-fill blue" style="width:${m.barrierScore}%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-cols">
+          <div class="info-brick">
+            <h5>🔬 Food Science &amp; Barriers</h5>
+            <ul>${m.foodScience.map(pt => `<li>${pt}</li>`).join('')}</ul>
+          </div>
+          <div class="info-brick">
+            <h5>🇲🇾 Malaysian Context &amp; Policy</h5>
+            <ul>${m.malaysiaContext.map(pt => `<li>${pt}</li>`).join('')}</ul>
+          </div>
+          <div class="info-brick" style="background:linear-gradient(180deg, rgba(236,253,245,0.88), rgba(224,242,254,0.78));">
+            <h5>🎓 FIPDES Design-for-Circularity Lens</h5>
+            <p style="font-weight:700; color:#065f46; margin-bottom:8px;">Actionable Packaging Takeaway:</p>
+            <p>${m.fipdesLens}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Pantry Audit
+    let selectedPantryId = 'bungkus';
+
+    function renderPantry() {
+      const chips = document.getElementById('pantryChips');
+      chips.innerHTML = PANTRY_ITEMS.map(item => `
+        <button class="pantry-chip ${item.id === selectedPantryId ? 'active' : ''}" onclick="selectPantry('${item.id}')">
+          ${item.label}
+        </button>
+      `).join('');
+
+      const cur = PANTRY_ITEMS.find(i => i.id === selectedPantryId);
+      document.getElementById('auditResult').innerHTML = `
+        <div>
+          <span class="verdict-pill ${cur.verdictClass}">${cur.verdictText}</span>
+          <h4 style="font-size:1.05rem; color:var(--deep-navy); margin-bottom:6px;">${cur.label}</h4>
+          <p style="font-size:0.84rem; font-weight:700; color:#0369a1; margin-bottom:10px;">Structure: ${cur.material}</p>
+          <p style="font-size:0.88rem; margin-bottom:8px;"><strong>Why industry uses it:</strong> ${cur.science}</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="info-brick">
+            <h5>🗑️ What happens in Malaysia</h5>
+            <p>${cur.malaysiaReality}</p>
+          </div>
+          <div class="info-brick" style="background:rgba(236,253,245,0.85);">
+            <h5>🌱 Better Sustainable Choice</h5>
+            <p>${cur.betterMove}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectPantry(id) {
+      selectedPantryId = id;
+      renderPantry();
+    }
+
+    // Articles
+    let activeCategory = 'All';
+
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      const list = activeCategory === 'All' ? ARTICLES : ARTICLES.filter(a => a.category === activeCategory);
+      grid.innerHTML = list.map(a => `
+        <article class="aero-panel article-card">
+          <div>
+            <div class="article-meta" style="margin-bottom:10px;">
+              <span class="status-badge ${a.statusClass}">${a.status}</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">${a.readTime}</span>
+            </div>
+            <h4 style="margin-bottom:8px;">${a.title}</h4>
+            <p style="margin-bottom:12px;">${a.synopsis}</p>
+            <div class="article-tags">
+              ${a.tags.map(t => `<span class="mini-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div>
+            <button class="gloss-btn active" style="width:100%; justify-content:center;" onclick="openArticleModal(${a.id})">
+              Preview Draft Outline →
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterArticles(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('#articleFilters .gloss-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderArticles();
+    }
+
+    function openArticleModal(id) {
+      const a = ARTICLES.find(item => item.id === id);
+      document.getElementById('modalStatus').className = `status-badge ${a.statusClass}`;
+      document.getElementById('modalStatus').textContent = `${a.status} • ${a.category}`;
+      document.getElementById('modalTitle').textContent = a.title;
+      document.getElementById('modalThesis').textContent = a.thesis;
+      document.getElementById('modalOutline').innerHTML = a.outline.map(line => `<li>${line}</li>`).join('');
+      document.getElementById('modalFipdes').textContent = '🎓 FIPDES Connection: ' + a.fipdesNote;
+      document.getElementById('articleModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('articleModal').classList.remove('open');
+    }
+
+    document.getElementById('articleModal').addEventListener('click', (e) => {
+      if (e.target.id === 'articleModal') closeModal();
+    });
+
+    // =========================================================
+    // 5. TAB NAVIGATION
+    // =========================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+
+      document.querySelectorAll('.nav-tabs .gloss-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-tabs .gloss-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================
+    // 6. CHATBOT KNOWLEDGE ENGINE
+    // =========================================================
+    const BOT_RULES = [
+      {
+        keys: ['halal', 'rpet', 'pet', 'coca', 'bottle', 'ssp', 'jakim'],
+        reply: `<strong>PET (#1) &amp; Halal rPET in Malaysia:</strong><br>
+        Malaysia is an exciting leader in <strong>Halal-certified food-grade rPET</strong>! Using Solid-State Polycondensation (SSP), local recyclers (such as Hiroyuki Industries and cPET Polymers) decontaminate post-consumer PET flakes to FDA/EFSA safety standards while maintaining JAKIM/MUI-recognized Halal compliance. Clear PET bottles are easiest to recycle bottle-to-bottle—keep caps on and avoid colored/PVC-sleeved bottles!`
+      },
+      {
+        keys: ['glass', 'jar', 'cullet', 'tetra', 'carton', 'ubc', 'careton', 'milo'],
+        reply: `<strong>Glass vs. Beverage Cartons (UBC) in Malaysia:</strong><br>
+        • <strong>Glass</strong> is chemically inert (amazing for sambal &amp; kaya) and infinitely recyclable, yet SWCorp 2024 figures show only ~10,177 tonnes were collected while ~2.96% of landfill trash is still glass—partly due to heavy transport weight and low scrap value.<br>
+        • <strong>Aseptic Cartons (Tetra Pak)</strong> preserve UHT milk without cold-chain refrigeration in our tropical heat. Through Malaysia’s <strong>CAREton Project</strong> (600+ drop-off points), cartons are hydro-pulped at S.H.A. Paper Mill in Shah Alam to recover paper fibre and turn PolyAl into roofing/housing materials!`
+      },
+      {
+        keys: ['marea', 'epr', 'policy', 'roadmap', 'mpsr', 'swcorp', 'government', 'law', 'act 672'],
+        reply: `<strong>Malaysia’s Policy &amp; EPR Landscape:</strong><br>
+        • <strong>SWCorp (2024):</strong> Malaysia’s national recycling rate reached <strong>37.9%</strong>, though ~40% of landfilled waste still contains recyclables (20.55% plastic, 10.17% paper).<br>
+        • <strong>Malaysia Plastics Sustainability Roadmap (2021–2030):</strong> Targets 4 core resins (PET, HDPE, PP, LDPE), phasing out problematic single-use plastics, 15% recycled content, and 76% collected-for-recycling (CFR) by 2030.<br>
+        • <strong>MAREA:</strong> Founded in 2021 by FMCG leaders (Nestlé, Coca-Cola, Tetra Pak, Dutch Lady, Spritzer, etc.) to pioneer voluntary EPR ahead of mandatory nationwide EPR frameworks.`
+      },
+      {
+        keys: ['flexible', 'sachet', 'keropok', 'ldpe', 'bungkus', 'film', 'pouch', 'ikat tepi'],
+        reply: `<strong>Flexibles &amp; Bungkus Culture:</strong><br>
+        Multi-layer flexible pouches (like 3-in-1 coffee and keropok bags) keep Malaysian humidity (~80% RH) out, preventing soggy food—but MAREA notes they are the <strong>2nd largest packaging stream with the lowest recycling rate</strong>. The packaging innovation goal is shifting from fused PET/Al/PE laminates to <strong>mono-material PE or PP barrier films</strong>!`
+      },
+      {
+        keys: ['pp', 'hdpe', 'tapau', 'takeaway', 'tub', 'curry', 'sambal', 'oil', 'contaminat'],
+        reply: `<strong>PP (#5) &amp; HDPE (#2) in Malaysian Tapau Culture:</strong><br>
+        PP handles hot 100°C laksa/curry safely, and HDPE gives great moisture protection. However, greasy sambal residue degrades recyclate quality in Malaysian Material Recovery Facilities (MRFs). Always wipe &amp; rinse tapau tubs before recycling—or use BYO tiffin/stainless containers!`
+      },
+      {
+        keys: ['aluminum', 'aluminium', 'can', 'tin', 'metal', 'steel'],
+        reply: `<strong>Aluminum &amp; Tinplate Cans:</strong><br>
+        Metal is Malaysia’s recycling superstar (~1.77M tonnes recycled in 2024 per SWCorp) thanks to strong scrap value. Recycling aluminum saves ~95% energy compared to virgin bauxite, and retorted tinplate cans preserve curries &amp; sardines safely at ambient temperatures.`
+      },
+      {
+        keys: ['food waste', 'spoilage', 'less packaging', 'shelf life', 'zero waste', 'sustainability'],
+        reply: `<strong>Food Waste vs. Packaging Waste (Key FIPDES Principle!):</strong><br>
+        Less packaging is <em>not</em> automatically greener! In Malaysia, organic food waste makes up the biggest share of landfills and generates potent methane. Often, ~2 grams of high-barrier packaging saves ~500 grams of food from spoiling in tropical heat. True sustainable design optimizes the <strong>total food + packaging Life Cycle Assessment (LCA)</strong>.`
+      },
+      {
+        keys: ['fipdes', 'lund', 'agroparistech', 'dublin', 'unina', 'erasmus', 'master', 'apply'],
+        reply: `<strong>Connecting This to FIPDES:</strong><br>
+        FIPDES uniquely bridges <strong>Food Science &amp; Formulation</strong> (AgroParisTech), <strong>Culinary Innovation</strong> (TU Dublin), <strong>Healthy Food Design</strong> (UNINA), and <strong>Food Packaging Design &amp; Logistics</strong> (Lund University). Studying Malaysian packaging realities—tropical barriers, Halal rPET, and EPR—equips me to bring Southeast Asian supply-chain perspectives into European eco-design classrooms!`
+      },
+      {
+        keys: ['hello', 'hi', 'hey', 'salam', 'selamat', 'who are you'],
+        reply: `Hi there! 👋 Ask me about any packaging type (PET, PP, flexibles, glass, cardboard, aluminum), Malaysian recycling stats (SWCorp, MAREA, CAREton), food waste vs. packaging, or how these tie into FIPDES.`
+      }
+    ];
+
+    function getBotResponse(text) {
+      const q = text.toLowerCase();
+      let bestMatch = null;
+      let bestHits = 0;
+
+      for (const rule of BOT_RULES) {
+        let hits = 0;
+        for (const k of rule.keys) {
+          if (q.includes(k)) hits++;
+        }
+        if (hits > bestHits) {
+          bestHits = hits;
+          bestMatch = rule.reply;
+        }
+      }
+
+      if (bestMatch) return bestMatch;
+
+      return `Great question! While my quick-reference knowledge base focuses on <strong>Malaysian packaging materials, food preservation, and circular policies</strong>, here are topics I can dive right into:<br>
+      • <em>"Why is Halal rPET important in Malaysia?"</em><br>
+      • <em>"Glass vs. Tetra Pak cartons in Malaysia"</em><br>
+      • <em>"Does less packaging reduce sustainability impact?"</em><br>
+      • <em>"What is MAREA and Malaysia EPR?"</em>`;
+    }
+
+    function appendMessage(html, sender) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = `msg ${sender}`;
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const val = input.value.trim();
+      if (!val) return;
+      appendMessage(escapeHtml(val), 'user');
+      input.value = '';
+      setTimeout(() => {
+        appendMessage(getBotResponse(val), 'bot');
+      }, 260);
+    }
+
+    function askPreset(question) {
+      switchTab('chat');
+      appendMessage(escapeHtml(question), 'user');
+      setTimeout(() => {
+        appendMessage(getBotResponse(question), 'bot');
+      }, 240);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // Initialize Views
+    renderMaterials();
+    renderPantry();
+    renderArticles();
+  </script>
+</body>
+</html>
